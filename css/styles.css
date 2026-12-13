@@ -1,0 +1,365 @@
+
+body {
+    font-family: Arial;
+    background-color: #dddddd;
+    margin: 0;
+}
+
+/* =================================
+   CABECERA
+================================= */
+
+header {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    right: 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 1000;
+
+    padding: 16px 24px;
+    background: rgba(26, 11, 46, 0.45);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    color: #ffffff;
+}
+
+header h1 {
+    font-size: 20px;
+}
+
+/* =================================
+   INTERFAZ DE USUARIO
+================================= */
+
+#userImage {
+    background-image: url(../img/icono-usuario-establece-perfil-social-simbolo-vectorial-avatar-persona-cuenta-signo-web_268104-14523.avif);
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    width: 4em;
+    height: 4em;
+}
+
+.userInterfaz {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+}
+
+.barraBusqueda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 350px;
+}
+
+#buscador {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#botonBuscar {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* =================================
+   BOTÓN DE OPCIONES
+================================= */
+
+#botonOpcionnes {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #5b2c83;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* =================================
+   CONTENIDO PRINCIPAL
+================================= */
+
+main {
+    margin: 10%;
+    margin-top: 180px;
+}
+
+/* =================================
+   CATÁLOGO DE PRODUCTOS
+================================= */
+
+#productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Tarjeta del producto */
+
+.producto {
+    width: 250px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    margin-top: 2em;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    transition: transform 0.3s;
+    box-sizing: border-box;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+}
+
+/* Imagen del producto */
+
+.producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Nombre del producto */
+
+.producto h3 {
+    font-size: 18px;
+    margin: 5px 0;
+    color: #1a0b2e;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+/* Precio y stock */
+
+.producto p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #5b2c83;
+    margin: 0;
+}
+
+/* =================================
+   CANTIDADES
+================================= */
+
+.cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.cantidad button {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1a0b2e;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.cantidad button:hover {
+    background-color: #5b2c83;
+}
+
+/* Botones deshabilitados */
+
+.cantidad button:disabled {
+    background-color: #999999;
+    cursor: not-allowed;
+}
+
+/* Número de unidades */
+
+.cantidad span {
+    width: 40px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Aviso de últimas unidades */
+
+.producto .aviso-stock {
+    color: #d97706;
+    font-size: 14px;
+}
+
+/* =================================
+   SUMARIO DEL PEDIDO
+================================= */
+
+#sumario {
+    box-sizing: border-box;
+    background: rgba(26, 11, 46, 0.45);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    color: #ffffff;
+    width: 100%;
+    height: auto;
+    margin-top: 5em;
+    padding: 25px;
+}
+
+/* Contenido del sumario */
+
+.sumario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sumario h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.sumario h3 {
+    font-size: 22px;
+}
+
+.sumario p {
+    font-size: 16px;
+}
+
+/* Botón vaciar carrito */
+
+.sumario button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #5b2c83;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.sumario button:hover {
+    background-color: #351653;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    margin-top: 50px;
+    padding: 25px;
+    background-color: #1a0b2e;
+    color: white;
+    text-align: center;
+}
+
+/* =================================
+   DISEÑO RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        left: 10px;
+        right: 10px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 16px;
+    }
+
+    .userInterfaz {
+        gap: 10px;
+    }
+
+    .barraBusqueda {
+        width: 180px;
+    }
+
+    #userImage {
+        width: 35px;
+        height: 35px;
+    }
+
+    main {
+        margin: 10px;
+        margin-top: 150px;
+    }
+
+    #productos {
+        justify-content: center;
+    }
+
+    .producto {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    #sumario {
+        margin-top: 30px;
+    }
+}
+
+.producto-sumario {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.producto-sumario img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.producto-sumario h3 {
+    margin: 0 0 10px 0;
+}
+
+.producto-sumario p {
+    margin: 5px 0;
+    font-size: 14px;
+}

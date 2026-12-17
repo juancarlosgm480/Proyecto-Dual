@@ -1,4 +1,4 @@
-export function crearProducto(imagen, producto, precio, cantidadActual, onDecrementar, onIncrementar){
+export function crearProducto(imagen, producto, precio, stock, onDecrementar, onIncrementar){
     const card = document.createElement("article");
     card.className = "producto-tarjeta";
 
@@ -14,17 +14,22 @@ export function crearProducto(imagen, producto, precio, cantidadActual, onDecrem
     let seccionStock = document.createElement("div");
     
     let stockProducto = document.createElement("p");
-    stockProducto.textContent = cantidadActual;
+    stockProducto.textContent = "Unidades disponibles: " + stock;
 
-    let btnMas, btnMenos = document.createElement("button");
-    btnMas.addEventListener("click",onIncrementar);
-    btnMenos.addEventListener("click",onDecrementar);
+    let btnMas = document.createElement("button");
+    let btnMenos = document.createElement("button");
+    btnMas.addEventListener("click",onDecrementar);
+    btnMenos.addEventListener("click",onIncrementar);
+
+    let cantidadSeleccionada = document.createElement("p");
+    cantidadSeleccionada = "0";
 
     card.appendChild(imgProducto);
     card.appendChild(nombreProducto);
     card.appendChild(precioProducto);
     seccionStock.appendChild(stockProducto);
     seccionStock.appendChild(btnMas);
+    seccionStock.appendChild(cantidadSeleccionada);
     seccionStock.appendChild(btnMenos);
     card.appendChild(seccionStock);
 

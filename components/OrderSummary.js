@@ -1,44 +1,55 @@
-export function crearResumen(resumen,eliminar){
+
+export function crearResumen(resumen, eliminar) {
     const panel = document.createElement("div");
-    let total;
+    let total = 0;
     let envioGratis = false;
-    
+
     let titulo = document.createElement("h2");
     titulo.textContent = "Carrito de compra";
     panel.appendChild(titulo);
 
     panel.className = "resumen";
-    for(let producto of resumen){
-        let articulo = document.createElement("article");
-        let nombreProducto = document.createElement("h3");
-        nombreProducto.textContent = producto.nombre;
 
-        let precioProducto = document.createElement("h4");
-        precioProducto.textContent = producto.precio;
+    for (let producto of resumen) {
+        if (producto.enCarrito == true) {
+            let articulo = document.createElement("article");
 
-        let unidadesProducto = document.createElement("p");
-        unidadesProducto.textContent = "x " + producto.unidades;
+            let nombreProducto = document.createElement("h3");
+            nombreProducto.textContent = producto.nombre;
 
-        total += producto.precio;
-        if(total >= 100)
-            envioGratis = true;
+            let precioProducto = document.createElement("h4");
+            precioProducto.textContent = producto.precio + " €";
 
-        articulo.appendChild(nombreProducto);
-        articulo.appendChild(precioProducto);
-        articulo.appendoChild(unidadesProducto);
-        panel.appendChild(articulo);
+            let unidadesProducto = document.createElement("p");
+            unidadesProducto.textContent = "x " + producto.cantidad;
+
+            total += producto.precio * producto.cantidad;
+
+            articulo.appendChild(nombreProducto);
+            articulo.appendChild(precioProducto);
+            articulo.appendChild(unidadesProducto);
+
+            panel.appendChild(articulo);
+        }    
     }
+
+    if (total >= 100) {
+        envioGratis = true;
+    }
+
     let precioTotal = document.createElement("h2");
-    precioTotal.textContent = total;
+    precioTotal.textContent = "Total: " + total.toFixed(2) + " €";
 
     let msgEnvio = document.createElement("p");
-    msgEnvio.textContent = "El precio de tu pedido es mayor a 100€ - Envío gratis aplicado!";
+    msgEnvio.textContent = "¡Envío gratis aplicado!";
     msgEnvio.style.display = "none";
-    if(envioGratis == true)
+
+    if (envioGratis) {
         msgEnvio.style.display = "block";
+    }
 
     let btnVaciar = document.createElement("button");
-    btnVaciar.addEventListener("click",eliminar);
+    btnVaciar.addEventListener("click", eliminar);
     btnVaciar.textContent = "Vaciar carrito";
 
     panel.appendChild(precioTotal);
